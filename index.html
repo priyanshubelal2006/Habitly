@@ -1,12 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Habitly — Track Your Daily Habits</title>
+
+    <!-- Tailwind CSS CDN -->
+    <link href="./output.css" rel="stylesheet">
+
+    <!-- Google Fonts & Phosphor Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
-<body>
-    <h1>Habitly</h1>
-    <h1>Name:Priyanshu Belal</h1>
+
+<body
+    class="min-h-screen bg-slate-50 text-slate-800 dark:bg-[#0c101c] dark:text-slate-100 transition-colors duration-300 relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- Atmospheric Glow Backgrounds -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div
+            class="absolute -top-40 left-1/2 -translate-x-1/2 w-150 h-87.5 bg-linear-to-tr from-indigo-500/20 via-purple-500/20 to-pink-500/10 rounded-full blur-[100px] opacity-70 dark:opacity-40">
+        </div>
+        <div
+            class="absolute top-[40%] right-[-10%] w-112.5 h-112.5 bg-blue-500/10 rounded-full blur-[120px] opacity-50 dark:opacity-30">
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+        <!-- Header: Logo, Date & Dark/Light Button UI -->
+        <header class="flex items-center justify-between">
+            <div class="space-y-0.5">
+                <h1
+                    class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-linear-to-r from-slate-900 via-indigo-950 to-slate-700 dark:from-white dark:via-slate-100 dark:to-slate-400 bg-clip-text text-transparent">
+                    Habitly
+                </h1>
+
+                <p id="date" class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                </p>
+            </div>
+
+            <!-- Dark / Light Mode Button (UI Only) -->
+            <button id="theme-toggle" type="button" aria-label="Toggle theme"
+                class="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-300 transition-all duration-200 active:scale-95">
+                <i class="ph-bold ph-sun text-lg block dark:hidden"></i>
+                <i class="ph-bold ph-moon-stars text-lg hidden dark:block"></i>
+            </button>
+        </header>
+
+        <!-- Quote Card -->
+        <section
+            class="relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-linear-to-br from-indigo-500/[0.07] via-purple-500/4 to-transparent dark:from-indigo-500/12 dark:via-slate-900/60 dark:to-slate-900/40 border border-indigo-100 dark:border-indigo-500/20 shadow-sm backdrop-blur-md">
+            <div
+                class="absolute -right-4 -bottom-4 text-indigo-500/10 dark:text-indigo-400/10 text-8xl pointer-events-none select-none font-serif">
+                “
+            </div>
+            <div class="relative space-y-2 max-w-2xl">
+                <p id="quote-text"
+                    class="italic text-slate-700 dark:text-slate-200 font-medium leading-relaxed sm:text-lg">
+                    “Do not get elated at any victory, for all such victory is subject to the will of God.”
+                </p>
+                <span id="quote-author"
+                    class="block text-xs sm:text-sm font-semibold tracking-wide uppercase text-indigo-600 dark:text-indigo-400">
+                    — Abu Bakr (R.A)
+                </span>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+            <div
+                class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm">
+                <div
+                    class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl font-bold shrink-0">
+                    <i class="ph-duotone ph-check-circle"></i>
+                </div>
+                <div>
+                    <span id="stat-done" class="block text-2xl font-extrabold text-slate-900 dark:text-white">3/5</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Done today</span>
+                </div>
+            </div>
+
+            <div
+                class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm">
+                <div
+                    class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 dark:text-amber-400 flex items-center justify-center text-2xl font-bold shrink-0">
+                    <i class="ph-duotone ph-fire"></i>
+                </div>
+                <div>
+                    <span id="stat-streak" class="block text-2xl font-extrabold text-slate-900 dark:text-white">12
+                        days</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Best streak</span>
+                </div>
+            </div>
+
+            <div
+                class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm">
+                <div
+                    class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl font-bold shrink-0">
+                    <i class="ph-duotone ph-chart-line-up"></i>
+                </div>
+                <div>
+                    <span id="stat-rate" class="block text-2xl font-extrabold text-slate-900 dark:text-white">86%</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Week rate</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Habit Input Section -->
+        <section
+            class="p-6 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm space-y-4">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="ph-bold ph-plus-circle text-indigo-500"></i>
+                Add a habit
+            </h2>
+
+            <form action="" id="habit-form" class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i class="ph-bold ph-sparkle absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input id="habit-input" type="text" placeholder="e.g. gym 1 hour"
+                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                </div>
+                <button id="add-habit-btn" type="submit"
+                    class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all duration-200 flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-plus"></i>
+                    <span>Add habit</span>
+                </button>
+            </form>
+
+            <!-- Quick Habit Preset Icons / Logos Container (Populate via JS) -->
+            <div id="logos" class="flex flex-wrap items-center gap-2 pt-1">
+            </div>
+        </section>
+
+        <!-- Progress / Activity Graph Container (Render via JS) -->
+        <section
+            class="p-6 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="ph-bold ph-chart-bar text-indigo-500"></i>
+                    Activity Overview
+                </h2>
+                <span class="text-xs font-medium text-slate-400">Weekly stats</span>
+            </div>
+
+            <div id="graph" class="h-44 w-full flex items-end justify-between gap-2 pt-4 px-2">
+            </div>
+        </section>
+
+        <!-- Your Habits List Section -->
+        <section class="space-y-4">
+            <!-- Filter Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Your habits</h2>
+
+                <div
+                    class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300/50 dark:border-slate-700/50">
+                    <button
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">
+                        All
+                    </button>
+                    <button
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Done today
+                    </button>
+                    <button
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Pending
+                    </button>
+                </div>
+            </div>
+            <!-- Habits Item Container (Dynamic render target) -->
+            <div id="habits-list" class="space-y-3">  
+            
+            </div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
 </body>
+
 </html>
