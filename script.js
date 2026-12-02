@@ -9,6 +9,7 @@ let filterBar = document.getElementById("filter-bar");
 let statDone = document.getElementById("stat-done");
 let statStreak = document.getElementById("stat-streak");
 let statRate = document.getElementById("stat-rate");
+let graph = document.getElementById("graph");
 
 let habits = JSON.parse(localStorage.getItem("habits")) || [];
 
@@ -89,8 +90,91 @@ function renderStats() {
     }, 0);
 
     statStreak.textContent = bestStreak;
+    statRate.textContent = calculateWeekRate() + "%";
+
+    renderGraph()
 }
 
+function calculateWeekRate() {
+    let today = new Date();
+
+    // Get Monday of current week
+    let day = today.getDay();
+    let diff = day === 0 ? 6 : day - 1;
+
+    let monday = new Date(today);
+    monday.setDate(today.getDate() - diff);
+
+    let completed = 0;
+    let total = 0;
+
+    habits.forEach(habit => {
+        for (let i = 0; i <= diff; i++) {
+            let date = new Date(monday);
+            date.setDate(monday.getDate() + i);
+
+            let formattedDate = date.toLocaleDateString("en-CA");
+
+            total++;
+
+            if (habit.completedDates.includes(formattedDate)) {
+                completed++;
+            }
+        }
+    });
+
+    return total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+}
+
+function renderGraph() {
+    graph.innerHTML = "";
+
+    let today = new Date();
+    let day = today.getDay();
+    let diff = day === 0 ? 6 : day - 1;
+
+    let monday = new Date(today);
+    monday.setDate(today.getDate() - diff);
+
+    let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    for (let i = 0; i < 7; i++) {
+        let date = new Date(monday);
+        date.setDate(monday.getDate() + i);
+
+        let formattedDate = date.toLocaleDateString("en-CA");
+
+        let completed = habits.filter(habit =>
+            habit.completedDates?.includes(formattedDate)
+        ).length;
+
+        let percentage = habits.length === 0
+            ? 0
+            : (completed / habits.length) * 100;
+
+        let bar = document.createElement("div");
+
+        bar.className = "flex flex-col items-center justify-end gap-2 flex-1 h-full";
+
+        bar.innerHTML = `
+            <div class="w-full flex-1 flex items-end justify-center">
+                <div 
+                    class="w-full max-w-10 rounded-t-lg bg-indigo-500 transition-all duration-500"
+                    style="height: ${percentage}%"
+                    title="${completed} habits completed"
+                ></div>
+            </div>
+
+            <span class="text-xs text-slate-500 dark:text-slate-400">
+                ${days[i]}
+            </span>
+        `;
+
+        graph.append(bar);
+    }
+}
 
 // Render habits
 function renderHabits() {
@@ -300,3 +384,4 @@ function renderStreak(habit) {
 resetHabits();
 renderHabits();
 renderStats();
+renderGraph()
