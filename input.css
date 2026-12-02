@@ -4,3 +4,12 @@
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
+
+.habit-icon {
+    @apply w-14 h-14 rounded-xl border border-slate-700 bg-slate-900
+    text-3xl flex items-center justify-center transition-all;
+}
+
+.habit-icon.selected {
+    @apply border-2 border-teal-400 bg-teal-400/10;
+}
